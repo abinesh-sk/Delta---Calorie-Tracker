@@ -3,17 +3,14 @@ import ProfileForm from './components/ProfileForm.jsx'
 import Dashboard from './components/Dashboard.jsx'
 import LogFood from './components/LogFood.jsx'
 import History from './components/History.jsx'
-import Report from './components/Report.jsx'
 import Settings from './components/Settings.jsx'
 import { storage, todayISO, uid } from './lib/storage.js'
 import { calcAge, calcBMR, calcTDEE, calcTarget } from './lib/calc.js'
-import { DEFAULT_MODEL } from './lib/gemini.js'
 
 const TABS = [
   { id: 'dashboard', label: 'Today' },
   { id: 'log', label: 'Log' },
   { id: 'progress', label: 'Progress' },
-  { id: 'report', label: 'Report' },
   { id: 'settings', label: 'Settings' }
 ]
 
@@ -58,8 +55,6 @@ export default function App() {
   const [profile, setProfile] = useState(() => storage.getProfile())
   const [entries, setEntries] = useState(() => storage.getEntries())
   const [weights, setWeights] = useState(() => storage.getWeights())
-  const [geminiKey, setGeminiKey] = useState(() => storage.getGeminiKey())
-  const [geminiModel, setGeminiModel] = useState(() => localStorage.getItem('delta.geminiModel') || DEFAULT_MODEL)
   const [tab, setTab] = useState('dashboard')
   const [logDate, setLogDate] = useState(todayISO())
 
@@ -74,14 +69,6 @@ export default function App() {
   useEffect(() => {
     storage.setWeights(weights)
   }, [weights])
-
-  useEffect(() => {
-    storage.setGeminiKey(geminiKey)
-  }, [geminiKey])
-
-  useEffect(() => {
-    localStorage.setItem('delta.geminiModel', geminiModel)
-  }, [geminiModel])
 
   if (!profile) {
     return (
@@ -130,7 +117,6 @@ export default function App() {
     setProfile(null)
     setEntries([])
     setWeights([])
-    setGeminiKey('')
   }
 
   return (
@@ -161,8 +147,6 @@ export default function App() {
           {tab === 'log' && (
             <LogFood
               onAdd={addEntry}
-              geminiKey={geminiKey}
-              geminiModel={geminiModel}
               date={logDate}
               onDateChange={setLogDate}
               target={target}
@@ -172,17 +156,10 @@ export default function App() {
           {tab === 'progress' && (
             <History weights={weights} entries={entries} target={target} onAddWeight={addWeight} />
           )}
-          {tab === 'report' && (
-            <Report entries={entries} weights={weights} target={target} geminiKey={geminiKey} geminiModel={geminiModel} />
-          )}
           {tab === 'settings' && (
             <Settings
               profile={profile}
               onSaveProfile={saveProfile}
-              geminiKey={geminiKey}
-              onSaveKey={setGeminiKey}
-              geminiModel={geminiModel}
-              onSaveModel={setGeminiModel}
               onResetData={resetData}
             />
           )}

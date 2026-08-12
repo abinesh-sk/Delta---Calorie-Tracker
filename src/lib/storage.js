@@ -1,8 +1,7 @@
 const KEYS = {
   profile: 'delta.profile',
   entries: 'delta.entries', // food log entries
-  weights: 'delta.weights', // weight history points
-  geminiKey: 'delta.geminiKey'
+  weights: 'delta.weights' // weight history points
 }
 
 function read(key, fallback) {
@@ -30,10 +29,7 @@ export const storage = {
   setEntries: (e) => write(KEYS.entries, e),
 
   getWeights: () => read(KEYS.weights, []),
-  setWeights: (w) => write(KEYS.weights, w),
-
-  getGeminiKey: () => read(KEYS.geminiKey, ''),
-  setGeminiKey: (k) => write(KEYS.geminiKey, k)
+  setWeights: (w) => write(KEYS.weights, w)
 }
 
 export function todayISO() {
