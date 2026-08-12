@@ -14,6 +14,42 @@ function fileToDataUrl(file) {
   })
 }
 
+function resizeImage(file, maxSide = 768) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = (e) => {
+      const img = new Image()
+      img.onload = () => {
+        const canvas = document.createElement('canvas')
+        let width = img.width
+        let height = img.height
+
+        if (width > height) {
+          if (width > maxSide) {
+            height = Math.round((height * maxSide) / width)
+            width = maxSide
+          }
+        } else {
+          if (height > maxSide) {
+            width = Math.round((width * maxSide) / height)
+            height = maxSide
+          }
+        }
+
+        canvas.width = width
+        canvas.height = height
+        const ctx = canvas.getContext('2d')
+        ctx.drawImage(img, 0, 0, width, height)
+        resolve(canvas.toDataURL('image/jpeg', 0.8)) // 80% JPEG compression
+      }
+      img.onerror = reject
+      img.src = e.target.result
+    }
+    reader.onerror = reject
+    reader.readAsDataURL(file)
+  })
+}
+
 function sumMacros(items) {
   return items.reduce(
     (acc, it) => ({
@@ -131,8 +167,13 @@ export default function LogFood({ onAdd, groqKey, groqModel, date, onDateChange,
     const file = e.target.files?.[0]
     if (!file) return
     setPhotoFile(file)
-    const dataUrl = await fileToDataUrl(file)
-    setPhotoPreview(dataUrl)
+    try {
+      const dataUrl = await resizeImage(file, 768) // Resize image to max 768px to stay within Groq API TPM limits
+      setPhotoPreview(dataUrl)
+    } catch (err) {
+      const fallbackUrl = await fileToDataUrl(file)
+      setPhotoPreview(fallbackUrl)
+    }
     setAiResult(null)
     setError('')
   }
