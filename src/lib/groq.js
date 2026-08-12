@@ -3,7 +3,7 @@
 
 const GROQ_URL = 'https://api.groq.com/openai/v1/chat/completions'
 export const DEFAULT_MODEL = 'llama-3.3-70b-versatile'
-const DEFAULT_VISION_MODEL = 'llama-3.2-11b-vision-preview'
+const DEFAULT_VISION_MODEL = 'qwen/qwen3.6-27b'
 
 const SYSTEM_PROMPT = `You are a nutrition estimation assistant embedded in a calorie tracking app.
 Given a description of food (and sometimes a photo of it), identify each distinct food item, estimate
@@ -22,11 +22,7 @@ Numbers must be plain numbers, not strings. Keep "notes" under 20 words.`
 async function callGroq(apiKey, model, userContent) {
   if (!apiKey) throw new Error('No Groq API key set. Add one in Settings to use AI estimation.')
 
-  // Clean up model names from old versions or placeholders
-  let selectedModel = model ? model.trim() : DEFAULT_MODEL
-  if (selectedModel === 'qwen/qwen3.6-27b') {
-    selectedModel = DEFAULT_MODEL
-  }
+  const selectedModel = model ? model.trim() : DEFAULT_MODEL
 
   const res = await fetch(GROQ_URL, {
     method: 'POST',
@@ -63,10 +59,7 @@ async function callGroq(apiKey, model, userContent) {
 }
 
 export async function estimateFromText({ apiKey, model, description }) {
-  let selectedModel = model || DEFAULT_MODEL
-  if (selectedModel === 'qwen/qwen3.6-27b') {
-    selectedModel = DEFAULT_MODEL
-  }
+  const selectedModel = model || DEFAULT_MODEL
   return callGroq(apiKey, selectedModel, [
     { type: 'text', text: `Estimate calories for this food entry: "${description}"` }
   ])
@@ -77,13 +70,9 @@ export async function estimateFromImage({ apiKey, model, imageDataUrl, note }) {
     ? `Identify the food in this photo and estimate calories. Extra context from the user: "${note}"`
     : 'Identify the food in this photo and estimate calories and macros for the visible portion.'
 
-  // Force a vision model if a text-only model or legacy model is selected
+  // Force a vision model if a text-only model is selected
   let selectedModel = model || DEFAULT_VISION_MODEL
-  if (
-    selectedModel === 'qwen/qwen3.6-27b' ||
-    selectedModel === 'llama-3.3-70b-versatile' ||
-    !selectedModel.includes('vision')
-  ) {
+  if (selectedModel === 'llama-3.3-70b-versatile' || selectedModel === 'llama-3.1-8b-instant') {
     selectedModel = DEFAULT_VISION_MODEL
   }
 
@@ -94,10 +83,7 @@ export async function estimateFromImage({ apiKey, model, imageDataUrl, note }) {
 }
 
 export async function testKey(apiKey, model) {
-  let selectedModel = model || DEFAULT_MODEL
-  if (selectedModel === 'qwen/qwen3.6-27b') {
-    selectedModel = DEFAULT_MODEL
-  }
+  const selectedModel = model || DEFAULT_MODEL
 
   const res = await fetch(GROQ_URL, {
     method: 'POST',
@@ -129,10 +115,7 @@ sparse, say so plainly and suggest logging more consistently rather than guessin
 export async function generateReport({ apiKey, model, period, summaryText }) {
   if (!apiKey) throw new Error('No Groq API key set. Add one in Settings to generate AI reports.')
 
-  let selectedModel = model || DEFAULT_MODEL
-  if (selectedModel === 'qwen/qwen3.6-27b') {
-    selectedModel = DEFAULT_MODEL
-  }
+  const selectedModel = model || DEFAULT_MODEL
 
   const res = await fetch(GROQ_URL, {
     method: 'POST',

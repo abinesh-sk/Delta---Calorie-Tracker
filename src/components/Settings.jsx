@@ -109,7 +109,7 @@ export default function Settings({ profile, onSaveProfile, groqKey, onSaveKey, g
                 placeholder={DEFAULT_MODEL}
               />
               <p className="text-[10px] text-paper-500 leading-normal">
-                By default, Delta automatically alternates between <strong>llama-3.3-70b-versatile</strong> (high accuracy for text & reports) and <strong>llama-3.2-11b-vision-preview</strong> (for photo estimations).
+                By default, Delta automatically alternates between <strong>llama-3.3-70b-versatile</strong> (high accuracy for text & reports) and <strong>qwen/qwen3.6-27b</strong> (multimodal for photo estimations).
               </p>
             </div>
           )}
