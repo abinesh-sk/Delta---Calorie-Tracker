@@ -143,8 +143,31 @@ export async function testKey(apiKey, model) {
       maxOutputTokens: 5
     }
   }
-  const rawText = await callGemini(apiKey, selectedModel, payload)
-  return !!rawText
+  try {
+    const rawText = await callGemini(apiKey, selectedModel, payload)
+    return !!rawText
+  } catch (err) {
+    if (err.message.includes('404') || err.message.toLowerCase().includes('not found')) {
+      try {
+        const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`)
+        if (listRes.ok) {
+          const listData = await listRes.json()
+          const modelNames = listData.models
+            ? listData.models
+                .filter((m) => m.supportedGenerationMethods?.includes('generateContent'))
+                .map((m) => m.name.replace('models/', ''))
+                .join(', ')
+            : ''
+          if (modelNames) {
+            throw new Error(`Model '${selectedModel}' not found. Your Gemini key has access to these models: ${modelNames}`)
+          }
+        }
+      } catch (listErr) {
+        throw new Error(`${err.message} (Could not list models: ${listErr.message})`)
+      }
+    }
+    throw err
+  }
 }
 
 const REPORT_SYSTEM_PROMPT = `You are a pragmatic nutrition coach writing a short progress report for someone
