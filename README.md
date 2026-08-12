@@ -1,4 +1,4 @@
-# BurnLog — Calorie & Deficit Tracker
+# Delta — Calorie & Deficit Tracker
 
 A dark-themed calorie deficit tracker: enter your stats once, get your BMI, BMR and maintenance
 calories, set a deficit target, and log food daily (manually, or with AI help from a photo/description
@@ -52,7 +52,7 @@ Open the printed local URL.
 ## Get a Groq API key (optional, for AI food estimation)
 
 1. Go to [console.groq.com/keys](https://console.groq.com/keys) and sign up (free tier available).
-2. Create a key, paste it into BurnLog's **Settings → Groq API key**, and tap **Test key**.
+2. Create a key, paste it into Delta's **Settings → Groq API key**, and tap **Test key**.
 3. The default model is set in Settings and can be changed any time — Groq updates their model lineup
    fairly often, so if estimation stops working, check [console.groq.com/docs/models](https://console.groq.com/docs/models)
    for the current vision-capable model name and update it there.

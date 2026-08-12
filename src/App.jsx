@@ -59,7 +59,7 @@ export default function App() {
   const [entries, setEntries] = useState(() => storage.getEntries())
   const [weights, setWeights] = useState(() => storage.getWeights())
   const [groqKey, setGroqKey] = useState(() => storage.getGroqKey())
-  const [groqModel, setGroqModel] = useState(() => localStorage.getItem('burnlog.groqModel') || DEFAULT_MODEL)
+  const [groqModel, setGroqModel] = useState(() => localStorage.getItem('delta.groqModel') || DEFAULT_MODEL)
   const [tab, setTab] = useState('dashboard')
   const [logDate, setLogDate] = useState(todayISO())
 
@@ -80,7 +80,7 @@ export default function App() {
   }, [groqKey])
 
   useEffect(() => {
-    localStorage.setItem('burnlog.groqModel', groqModel)
+    localStorage.setItem('delta.groqModel', groqModel)
   }, [groqModel])
 
   if (!profile) {
@@ -141,9 +141,9 @@ export default function App() {
         <div className="max-w-md mx-auto flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <span className="flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-tr from-ember-500 to-orange-500 text-ink-950 font-display font-bold shadow-md shadow-ember-500/20">
-              B
+              D
             </span>
-            <span className="font-display font-semibold tracking-tight text-paper-100 text-lg">BurnLog</span>
+            <span className="font-display font-semibold tracking-tight text-paper-100 text-lg">Delta</span>
           </div>
           {profile && (
             <div className="text-xs text-paper-300 bg-ink-800/40 border border-ink-700/40 px-3 py-1.5 rounded-full backdrop-blur-sm">

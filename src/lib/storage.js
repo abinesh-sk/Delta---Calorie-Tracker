@@ -1,8 +1,8 @@
 const KEYS = {
-  profile: 'burnlog.profile',
-  entries: 'burnlog.entries', // food log entries
-  weights: 'burnlog.weights', // weight history points
-  groqKey: 'burnlog.groqKey'
+  profile: 'delta.profile',
+  entries: 'delta.entries', // food log entries
+  weights: 'delta.weights', // weight history points
+  groqKey: 'delta.groqKey'
 }
 
 function read(key, fallback) {

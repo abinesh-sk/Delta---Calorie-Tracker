@@ -9,8 +9,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg'],
       manifest: {
-        name: 'BurnLog — Calorie & Deficit Tracker',
-        short_name: 'BurnLog',
+        name: 'Delta — Calorie & Deficit Tracker',
+        short_name: 'Delta',
         description: 'Track your BMI, BMR, calorie deficit and daily food log.',
         theme_color: '#0B0D10',
         background_color: '#0B0D10',
