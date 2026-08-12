@@ -121,6 +121,8 @@ export default function App() {
     setProfile((p) => ({ ...p, weightKg: w.value }))
   }
 
+  const deleteEntry = (id) => setEntries((prev) => prev.filter((e) => e.id !== id))
+
   const saveProfile = (p) => setProfile(p)
 
   const resetData = () => {
@@ -155,7 +157,7 @@ export default function App() {
 
       <main className="flex-1 px-5 pt-6 pb-24 relative z-0">
         <div key={tab} className="animate-fade-in-up">
-          {tab === 'dashboard' && <Dashboard profile={profile} entries={entries} />}
+          {tab === 'dashboard' && <Dashboard profile={profile} entries={entries} onDeleteEntry={deleteEntry} />}
           {tab === 'log' && (
             <LogFood
               onAdd={addEntry}

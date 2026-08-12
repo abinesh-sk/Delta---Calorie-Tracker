@@ -8,8 +8,12 @@ const DEFAULT_VISION_MODEL = 'qwen/qwen3.6-27b'
 const SYSTEM_PROMPT = `You are a nutrition estimation assistant embedded in a calorie tracking app.
 Given a description of food (and sometimes a photo of it), identify each distinct food item, estimate
 a reasonable portion size, and estimate calories and macros. Be practical and use typical home-cooked
-portion sizes when the user doesn't specify amounts. Always respond with ONLY a JSON object, no prose,
-matching exactly this shape:
+portion sizes when the user doesn't specify amounts.
+
+CRITICAL INSTRUCTION FOR SUB-INGREDIENTS & ADDITIONS:
+Do NOT list sub-ingredients, toppings, or additions as separate entries. If a user describes additions like sugar in tea/lemon juice/coffee, milk in tea/coffee, salad dressings, butter on toast, or syrup on pancakes, you MUST merge the calories and macros of those additions directly into the parent food/drink item (e.g. estimate 'milk tea with sugar' as a single combined entry). Only list entries separately if they are clearly distinct side dishes or separate course items.
+
+Always respond with ONLY a JSON object, no prose, matching exactly this shape:
 {
   "items": [
     { "name": "string", "quantity": "string, e.g. '1 bowl' or '150g'", "calories": number, "protein_g": number, "carbs_g": number, "fat_g": number }
