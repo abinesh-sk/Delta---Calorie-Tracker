@@ -330,7 +330,7 @@ export default function LogFood({ onAdd, groqKey, groqModel, date, onDateChange,
       {/* AI Photo Mode */}
       {mode === 'photo' && (
         <div className="space-y-4 animate-fade-in-up">
-          <input ref={fileInputRef} type="file" accept="image/*" capture="environment" onChange={onPickPhoto} className="hidden" />
+          <input ref={fileInputRef} type="file" accept="image/*" onChange={onPickPhoto} className="hidden" />
           
           {photoPreview ? (
             <div className="relative rounded-xl overflow-hidden border border-ink-800 shadow-lg">
@@ -355,7 +355,7 @@ export default function LogFood({ onAdd, groqKey, groqModel, date, onDateChange,
                 </svg>
               </div>
               <span className="text-sm font-semibold tracking-wide">Take or select a photo of food</span>
-              <span className="text-xs text-paper-500">Supports image capture directly</span>
+              <span className="text-xs text-paper-500">Camera capture or photo library upload</span>
             </button>
           )}
 
