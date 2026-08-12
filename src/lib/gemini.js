@@ -1,5 +1,5 @@
 const BASE_URL = 'https://generativelanguage.googleapis.com/v1beta/models'
-export const DEFAULT_MODEL = 'gemini-1.5-flash'
+export const DEFAULT_MODEL = 'gemini-2.5-flash'
 
 const SYSTEM_PROMPT = `You are a nutrition estimation assistant embedded in a calorie tracking app.
 Given a description of food (and sometimes a photo of it), identify each distinct food item, estimate
@@ -36,7 +36,10 @@ const NUTRITION_SCHEMA = {
 
 async function callGemini(apiKey, model, payload) {
   if (!apiKey) throw new Error('No Gemini API key set. Add one in Settings to use AI estimation.')
-  const selectedModel = model ? model.trim() : DEFAULT_MODEL
+  let selectedModel = model ? model.trim() : DEFAULT_MODEL
+  if (selectedModel === 'gemini-2.5-pro' || selectedModel === 'gemini-1.5-flash') {
+    selectedModel = 'gemini-2.5-flash'
+  }
   const url = `${BASE_URL}/${selectedModel}:generateContent?key=${apiKey}`
 
   const res = await fetch(url, {
