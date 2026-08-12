@@ -1,10 +1,10 @@
 import React, { useState } from 'react'
 import ProfileForm from './ProfileForm.jsx'
-import { testKey, DEFAULT_MODEL } from '../lib/groq.js'
+import { testKey, DEFAULT_MODEL } from '../lib/gemini.js'
 
-export default function Settings({ profile, onSaveProfile, groqKey, onSaveKey, groqModel, onSaveModel, onResetData }) {
-  const [keyDraft, setKeyDraft] = useState(groqKey || '')
-  const [modelDraft, setModelDraft] = useState(groqModel || DEFAULT_MODEL)
+export default function Settings({ profile, onSaveProfile, geminiKey, onSaveKey, geminiModel, onSaveModel, onResetData }) {
+  const [keyDraft, setKeyDraft] = useState(geminiKey || '')
+  const [modelDraft, setModelDraft] = useState(geminiModel || DEFAULT_MODEL)
   const [testing, setTesting] = useState(false)
   const [testMsg, setTestMsg] = useState(null) // { ok, text }
   const [showProfile, setShowProfile] = useState(false)
@@ -24,7 +24,7 @@ export default function Settings({ profile, onSaveProfile, groqKey, onSaveKey, g
     setTestMsg(null)
     try {
       await testKey(keyDraft.trim(), modelDraft.trim() || DEFAULT_MODEL)
-      setTestMsg({ ok: true, text: 'Groq API Key works successfully!' })
+      setTestMsg({ ok: true, text: 'Gemini API Key works successfully!' })
     } catch (err) {
       setTestMsg({ ok: false, text: err.message })
     } finally {
@@ -71,11 +71,11 @@ export default function Settings({ profile, onSaveProfile, groqKey, onSaveKey, g
       {/* API Key configuration */}
       <div className="glass-card rounded-2xl px-5 py-5 shadow-soft border border-ink-800/40 space-y-4">
         <div>
-          <div className="text-paper-500 text-xs font-bold uppercase tracking-wider mb-2.5">Groq AI Engine</div>
+          <div className="text-paper-500 text-xs font-bold uppercase tracking-wider mb-2.5">Google Gemini Engine</div>
           <p className="text-xs text-paper-400 leading-relaxed">
             AI food estimation runs locally in your browser to maintain total privacy. Get a free key at{' '}
-            <a href="https://console.groq.com/keys" target="_blank" rel="noreferrer" className="text-ember-400 font-semibold underline hover:text-ember-300">
-              console.groq.com/keys
+            <a href="https://aistudio.google.com/" target="_blank" rel="noreferrer" className="text-ember-400 font-semibold underline hover:text-ember-300">
+              aistudio.google.com
             </a>
             .
           </p>
@@ -86,7 +86,7 @@ export default function Settings({ profile, onSaveProfile, groqKey, onSaveKey, g
           className={inputCls}
           value={keyDraft}
           onChange={(e) => setKeyDraft(e.target.value)}
-          placeholder="Paste your Groq API Key (gsk_...)"
+          placeholder="Paste your Gemini API Key"
         />
 
         {/* Collapsible Advanced Model Settings */}
@@ -101,7 +101,7 @@ export default function Settings({ profile, onSaveProfile, groqKey, onSaveKey, g
           
           {showAdvanced && (
             <div className="mt-3 p-4 bg-ink-900/60 rounded-xl border border-ink-800/50 space-y-3 animate-fade-in-up">
-              <label className="text-[10px] font-bold uppercase tracking-wider text-paper-500 block">Override Groq Model</label>
+              <label className="text-[10px] font-bold uppercase tracking-wider text-paper-500 block">Override Gemini Model</label>
               <input
                 className={inputCls}
                 value={modelDraft}
@@ -109,7 +109,7 @@ export default function Settings({ profile, onSaveProfile, groqKey, onSaveKey, g
                 placeholder={DEFAULT_MODEL}
               />
               <p className="text-[10px] text-paper-500 leading-normal">
-                By default, Delta automatically alternates between <strong>llama-3.3-70b-versatile</strong> (high accuracy for text & reports) and <strong>qwen/qwen3.6-27b</strong> (multimodal for photo estimations).
+                By default, Delta uses <strong>gemini-1.5-flash</strong> for text, vision, and coaching report tasks, with high rate limits and JSON schema support.
               </p>
             </div>
           )}

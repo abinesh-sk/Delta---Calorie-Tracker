@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import { buildSummary } from '../lib/report.js'
-import { generateReport } from '../lib/groq.js'
+import { generateReport } from '../lib/gemini.js'
 import { round } from '../lib/calc.js'
 
 const PERIODS = [
@@ -18,7 +18,7 @@ function StatPill({ label, value }) {
   )
 }
 
-export default function Report({ entries, weights, target, groqKey, groqModel }) {
+export default function Report({ entries, weights, target, geminiKey, geminiModel }) {
   const [period, setPeriod] = useState('weekly')
   const [report, setReport] = useState(null)
   const [loading, setLoading] = useState(false)
@@ -32,11 +32,11 @@ export default function Report({ entries, weights, target, groqKey, groqModel })
     setLoading(true)
     setReport(null)
     try {
-      const text = await generateReport({ apiKey: groqKey, model: groqModel, period, summaryText: summary.text })
+      const text = await generateReport({ apiKey: geminiKey, model: geminiModel, period, summaryText: summary.text })
       setReport(text)
     } catch (err) {
       if (err.message.includes('429') || err.message.toLowerCase().includes('rate limit')) {
-        setError("Rate limit reached (429). Groq's free tier limits tokens per minute. Please wait 10 seconds and try again!")
+        setError("Rate limit reached (429). Gemini's free tier limits tokens per minute. Please wait 10 seconds and try again!")
       } else {
         setError(err.message)
       }
@@ -93,11 +93,11 @@ export default function Report({ entries, weights, target, groqKey, groqModel })
         )}
       </div>
 
-      {!groqKey ? (
+      {!geminiKey ? (
         <div className="text-xs text-amber-400 bg-amber-500/10 border border-amber-500/25 rounded-xl px-4 py-3.5 shadow-sm flex items-start gap-2.5">
           <span className="text-base leading-none mt-0.5">ℹ</span>
           <div>
-            Please add a <strong className="font-semibold underline">Groq API key</strong> in the Settings tab to generate personalized AI coach progress reports.
+            Please add a <strong className="font-semibold underline">Gemini API key</strong> in the Settings tab to generate personalized AI coach progress reports.
           </div>
         </div>
       ) : (

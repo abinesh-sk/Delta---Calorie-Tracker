@@ -7,7 +7,7 @@ import Report from './components/Report.jsx'
 import Settings from './components/Settings.jsx'
 import { storage, todayISO, uid } from './lib/storage.js'
 import { calcAge, calcBMR, calcTDEE, calcTarget } from './lib/calc.js'
-import { DEFAULT_MODEL } from './lib/groq.js'
+import { DEFAULT_MODEL } from './lib/gemini.js'
 
 const TABS = [
   { id: 'dashboard', label: 'Today' },
@@ -58,8 +58,8 @@ export default function App() {
   const [profile, setProfile] = useState(() => storage.getProfile())
   const [entries, setEntries] = useState(() => storage.getEntries())
   const [weights, setWeights] = useState(() => storage.getWeights())
-  const [groqKey, setGroqKey] = useState(() => storage.getGroqKey())
-  const [groqModel, setGroqModel] = useState(() => localStorage.getItem('delta.groqModel') || DEFAULT_MODEL)
+  const [geminiKey, setGeminiKey] = useState(() => storage.getGeminiKey())
+  const [geminiModel, setGeminiModel] = useState(() => localStorage.getItem('delta.geminiModel') || DEFAULT_MODEL)
   const [tab, setTab] = useState('dashboard')
   const [logDate, setLogDate] = useState(todayISO())
 
@@ -76,12 +76,12 @@ export default function App() {
   }, [weights])
 
   useEffect(() => {
-    storage.setGroqKey(groqKey)
-  }, [groqKey])
+    storage.setGeminiKey(geminiKey)
+  }, [geminiKey])
 
   useEffect(() => {
-    localStorage.setItem('delta.groqModel', groqModel)
-  }, [groqModel])
+    localStorage.setItem('delta.geminiModel', geminiModel)
+  }, [geminiModel])
 
   if (!profile) {
     return (
@@ -130,7 +130,7 @@ export default function App() {
     setProfile(null)
     setEntries([])
     setWeights([])
-    setGroqKey('')
+    setGeminiKey('')
   }
 
   return (
@@ -161,8 +161,8 @@ export default function App() {
           {tab === 'log' && (
             <LogFood
               onAdd={addEntry}
-              groqKey={groqKey}
-              groqModel={groqModel}
+              geminiKey={geminiKey}
+              geminiModel={geminiModel}
               date={logDate}
               onDateChange={setLogDate}
               target={target}
@@ -173,16 +173,16 @@ export default function App() {
             <History weights={weights} entries={entries} target={target} onAddWeight={addWeight} />
           )}
           {tab === 'report' && (
-            <Report entries={entries} weights={weights} target={target} groqKey={groqKey} groqModel={groqModel} />
+            <Report entries={entries} weights={weights} target={target} geminiKey={geminiKey} geminiModel={geminiModel} />
           )}
           {tab === 'settings' && (
             <Settings
               profile={profile}
               onSaveProfile={saveProfile}
-              groqKey={groqKey}
-              onSaveKey={setGroqKey}
-              groqModel={groqModel}
-              onSaveModel={setGroqModel}
+              geminiKey={geminiKey}
+              onSaveKey={setGeminiKey}
+              geminiModel={geminiModel}
+              onSaveModel={setGeminiModel}
               onResetData={resetData}
             />
           )}

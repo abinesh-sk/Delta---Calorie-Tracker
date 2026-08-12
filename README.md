@@ -46,25 +46,22 @@ Open the printed local URL.
 2. On [vercel.com](https://vercel.com), "Add New Project" → import the repo.
 3. Framework preset: **Vite**. Build command `npm run build`, output directory `dist` (Vercel usually
    detects these automatically).
-4. Deploy. No environment variables needed — the Groq key is entered per-user in the app's Settings tab
+4. Deploy. No environment variables needed — the Gemini key is entered per-user in the app's Settings tab
    and stored in their own browser, not on the server.
 
-## Get a Groq API key (optional, for AI food estimation)
+## Get a Google Gemini API key (optional, for AI food estimation)
 
-1. Go to [console.groq.com/keys](https://console.groq.com/keys) and sign up (free tier available).
-2. Create a key, paste it into Delta's **Settings → Groq API key**, and tap **Test key**.
-3. The default model is set in Settings and can be changed any time — Groq updates their model lineup
-   fairly often, so if estimation stops working, check [console.groq.com/docs/models](https://console.groq.com/docs/models)
-   for the current vision-capable model name and update it there.
+1. Go to [aistudio.google.com](https://aistudio.google.com/) and sign up with your Google account (free tier available).
+2. Create a key, paste it into Delta's **Settings → Gemini API key**, and tap **Test key**.
 
-Without a key, manual logging still works fully — you just type in calories yourself.
+Without a key, manual logging still works fully — you just type in calories and macros yourself.
 
 ## Install on your phone (after deploying)
 
 1. Open your deployed Vercel URL in Chrome on your phone.
 2. Tap the **⋮** menu → **Add to Home screen** (Android) or Safari's **Share → Add to Home Screen** (iOS).
 3. It opens full-screen like a native app, and works offline for anything already loaded (AI estimation
-   still needs internet, since it calls Groq).
+   still needs internet, since it calls Google Gemini).
 
 ## Data & privacy
 

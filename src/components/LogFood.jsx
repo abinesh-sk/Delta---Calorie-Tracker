@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { estimateFromText, estimateFromImage } from '../lib/groq.js'
+import { estimateFromText, estimateFromImage } from '../lib/gemini.js'
 import { uid, todayISO } from '../lib/storage.js'
 import { round } from '../lib/calc.js'
 
@@ -62,7 +62,7 @@ function sumMacros(items) {
   )
 }
 
-export default function LogFood({ onAdd, groqKey, groqModel, date, onDateChange, target, todayConsumed }) {
+export default function LogFood({ onAdd, geminiKey, geminiModel, date, onDateChange, target, todayConsumed }) {
   const [mode, setMode] = useState('manual') // manual | text | photo
   const [meal, setMeal] = useState('Lunch')
 
@@ -154,11 +154,11 @@ export default function LogFood({ onAdd, groqKey, groqModel, date, onDateChange,
     if (!description.trim()) return
     setLoading(true)
     try {
-      const res = await estimateFromText({ apiKey: groqKey, model: groqModel, description })
+      const res = await estimateFromText({ apiKey: geminiKey, model: geminiModel, description })
       setAiResult(res)
     } catch (err) {
       if (err.message.includes('429') || err.message.toLowerCase().includes('rate limit')) {
-        setError("Rate limit reached (429). Groq's free tier limits tokens per minute. Please wait 10 seconds and try again!")
+        setError("Rate limit reached (429). Gemini's free tier limits tokens per minute. Please wait 10 seconds and try again!")
       } else {
         setError(err.message)
       }
@@ -172,7 +172,7 @@ export default function LogFood({ onAdd, groqKey, groqModel, date, onDateChange,
     if (!file) return
     setPhotoFile(file)
     try {
-      const dataUrl = await resizeImage(file, 480) // Downscale to 480px to significantly reduce tokens & avoid Groq API Rate Limits
+      const dataUrl = await resizeImage(file, 480) // Downscale to 480px to significantly reduce tokens & avoid Gemini API Rate Limits
       setPhotoPreview(dataUrl)
     } catch (err) {
       const fallbackUrl = await fileToDataUrl(file)
@@ -188,11 +188,11 @@ export default function LogFood({ onAdd, groqKey, groqModel, date, onDateChange,
     setAiResult(null)
     setLoading(true)
     try {
-      const res = await estimateFromImage({ apiKey: groqKey, model: groqModel, imageDataUrl: photoPreview, note: photoNote })
+      const res = await estimateFromImage({ apiKey: geminiKey, model: geminiModel, imageDataUrl: photoPreview, note: photoNote })
       setAiResult(res)
     } catch (err) {
       if (err.message.includes('429') || err.message.toLowerCase().includes('rate limit')) {
-        setError("Rate limit reached (429). Groq's free tier limits tokens per minute. Please wait 10 seconds and try again!")
+        setError("Rate limit reached (429). Gemini's free tier limits tokens per minute. Please wait 10 seconds and try again!")
       } else {
         setError(err.message)
       }
@@ -283,11 +283,11 @@ export default function LogFood({ onAdd, groqKey, groqModel, date, onDateChange,
         </button>
       </div>
 
-      {!groqKey && mode !== 'manual' && (
+      {!geminiKey && mode !== 'manual' && (
         <div className="text-xs text-amber-400 bg-amber-500/10 border border-amber-500/25 rounded-xl px-4 py-3 shadow-sm flex items-start gap-2.5">
           <span className="text-base leading-none mt-0.5">ℹ</span>
           <div>
-            Please add a <strong className="font-semibold underline">Groq API key</strong> in the Settings tab to unlock the high-accuracy AI food estimation assistant.
+            Please add a <strong className="font-semibold underline">Gemini API key</strong> in the Settings tab to unlock the high-accuracy AI food estimation assistant.
           </div>
         </div>
       )}
@@ -355,12 +355,12 @@ export default function LogFood({ onAdd, groqKey, groqModel, date, onDateChange,
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="e.g. 2 wheat rotis with a small cup of paneer butter masala and a cup of black coffee"
-              disabled={!groqKey}
+              disabled={!geminiKey}
             />
           </div>
           <button
             onClick={runTextEstimate}
-            disabled={!groqKey || loading || !description.trim()}
+            disabled={!geminiKey || loading || !description.trim()}
             className="w-full btn-premium bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-ink-950 font-bold rounded-xl py-3.5 shadow-md disabled:opacity-40 disabled:scale-100 disabled:cursor-not-allowed transition-all duration-200"
           >
             {loading ? (
@@ -394,7 +394,7 @@ export default function LogFood({ onAdd, groqKey, groqModel, date, onDateChange,
           ) : (
             <button
               onClick={() => fileInputRef.current?.click()}
-              disabled={!groqKey}
+              disabled={!geminiKey}
               className="w-full border-2 border-dashed border-ink-700/80 hover:border-ember-400/40 bg-[#14171C]/50 disabled:opacity-40 disabled:cursor-not-allowed rounded-2xl py-12 px-6 text-paper-500 hover:text-paper-200 transition-all duration-300 flex flex-col items-center justify-center gap-2 group"
             >
               <div className="p-3.5 rounded-full bg-ink-800/40 border border-ink-700/20 group-hover:scale-110 transition-transform duration-300">
