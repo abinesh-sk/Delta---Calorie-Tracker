@@ -35,7 +35,11 @@ export default function Report({ entries, weights, target, groqKey, groqModel })
       const text = await generateReport({ apiKey: groqKey, model: groqModel, period, summaryText: summary.text })
       setReport(text)
     } catch (err) {
-      setError(err.message)
+      if (err.message.includes('429') || err.message.toLowerCase().includes('rate limit')) {
+        setError("Rate limit reached (429). Groq's free tier limits tokens per minute. Please wait 10 seconds and try again!")
+      } else {
+        setError(err.message)
+      }
     } finally {
       setLoading(false)
     }

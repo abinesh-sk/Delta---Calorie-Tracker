@@ -157,7 +157,11 @@ export default function LogFood({ onAdd, groqKey, groqModel, date, onDateChange,
       const res = await estimateFromText({ apiKey: groqKey, model: groqModel, description })
       setAiResult(res)
     } catch (err) {
-      setError(err.message)
+      if (err.message.includes('429') || err.message.toLowerCase().includes('rate limit')) {
+        setError("Rate limit reached (429). Groq's free tier limits tokens per minute. Please wait 10 seconds and try again!")
+      } else {
+        setError(err.message)
+      }
     } finally {
       setLoading(false)
     }
@@ -168,7 +172,7 @@ export default function LogFood({ onAdd, groqKey, groqModel, date, onDateChange,
     if (!file) return
     setPhotoFile(file)
     try {
-      const dataUrl = await resizeImage(file, 768) // Resize image to max 768px to stay within Groq API TPM limits
+      const dataUrl = await resizeImage(file, 480) // Downscale to 480px to significantly reduce tokens & avoid Groq API Rate Limits
       setPhotoPreview(dataUrl)
     } catch (err) {
       const fallbackUrl = await fileToDataUrl(file)
@@ -187,7 +191,11 @@ export default function LogFood({ onAdd, groqKey, groqModel, date, onDateChange,
       const res = await estimateFromImage({ apiKey: groqKey, model: groqModel, imageDataUrl: photoPreview, note: photoNote })
       setAiResult(res)
     } catch (err) {
-      setError(err.message)
+      if (err.message.includes('429') || err.message.toLowerCase().includes('rate limit')) {
+        setError("Rate limit reached (429). Groq's free tier limits tokens per minute. Please wait 10 seconds and try again!")
+      } else {
+        setError(err.message)
+      }
     } finally {
       setLoading(false)
     }
